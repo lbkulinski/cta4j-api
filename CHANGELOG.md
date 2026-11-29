@@ -19,8 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Harden the GitHub Actions workflows and verify the Maven download with a SHA-256 checksum.
 - Bump `org.springframework.boot:spring-boot-starter-parent` from `4.1.2` to `4.2.0`.
 - Bump `org.springdoc:springdoc-openapi-starter-webmvc-ui` from `3.2.0` to `3.2.1`.
-- Bump `software.amazon.awssdk:bom` from `2.59.1` to `2.59.10`.
-- Bump `org.apache.maven:apache-maven` from `3.10.1` to `3.10.2`.
+- Bump `software.amazon.awssdk:bom` from `2.54.12` to `2.59.10`.
+- Bump `com.rollbar:rollbar-java` from `2.3.1` to `2.4.0`.
+- Bump `com.github.ben-manes.caffeine:caffeine` from `3.2.4` to `3.3.1`.
+- Bump `org.apache.maven:apache-maven` from `3.10.0` to `3.10.2`.
+- Bump `org.apache.maven.wrapper:maven-wrapper` from `3.3.2` to `3.3.4`.
 
 ## [1.0.10] - 2026-11-17
 
