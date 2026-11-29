@@ -38,3 +38,4 @@ out/
 
 ### Misc ###
 .env
+target/
