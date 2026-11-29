@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-11-29
+
+### Security
+
+- Pin the base image `amazoncorretto:25-alpine3.24` by SHA-256 digest and run the container as a non-root user.
+
+### Changed
+
+- The release workflow now has separate build, deploy, and release jobs, and requires the tagged commit to be on `main`.
+- Harden the GitHub Actions workflows and verify the Maven download with a SHA-256 checksum.
+- Bump `org.springframework.boot:spring-boot-starter-parent` from `4.1.2` to `4.2.0`.
+- Bump `org.springdoc:springdoc-openapi-starter-webmvc-ui` from `3.2.0` to `3.2.1`.
+- Bump `software.amazon.awssdk:bom` from `2.59.1` to `2.59.7`.
+- Bump `org.apache.maven:apache-maven` from `3.10.1` to `3.10.2`.
+
 ## [1.0.10] - 2026-11-17
 
 ### Security
@@ -119,7 +134,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of API.
 
-[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.10...HEAD
+[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.11...HEAD
+[1.0.11]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.7...v1.0.8
