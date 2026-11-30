@@ -61,7 +61,7 @@ curl -s https://api.cta4j.app/api/trains/902 | jq '{coordinates, arrivals: (.arr
 ### Fetch upcoming bus arrivals for a stop
 
 ```bash
-curl -s https://api.cta4j.app/api/routes/22/stops/14734/arrivals | jq '[.[] | {routeDesignator, destination, etaLabel}]'
+curl -s https://api.cta4j.app/api/routes/22/stops/1926/arrivals | jq '[.[] | {routeDesignator, destination, etaLabel}]'
 ```
 
 ---
