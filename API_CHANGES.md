@@ -61,6 +61,13 @@ Only endpoints with no current equivalent. Moved or renamed ones stay in section
 | M2 | `GET /api/train/platforms/{platformId}/arrivals` | `List<Arrival>`  | An endpoint for retrieving arrivals on a specific platform (stop ID in the CTA API)                         |
 | M3 | `GET /api/train/locations`                       | `List<Location>` | An endpoint for retrieving train locations, filterable by line. Not sure if there is a better name for this |
 
+### New alert endpoints
+
+| ID | New path            | Returns         | Purpose                                                                                                                                         |
+|----|---------------------|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| O1 | `GET /api/services` | `List<Service>` | An endpoint for retrieving bus/train services and their status, with various filters included. Unsure if /health should be appended to the path |
+| O2 | `GET /api/alerts`   | `List<Alert>`   | An endpoint for retrieving alerts, filterable by route ID, station ID, etc.                                                                     |
+
 ## 3. New resource layout
 
 The full set of paths after the changes, from both sections above. Tag each with its ID.
