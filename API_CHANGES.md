@@ -13,19 +13,19 @@ Where each current endpoint ends up. **Action:** keep / move / change / merge / 
 
 ### Buses
 
-| ID | Current path          | Returns | Action | New path                     | Notes |
-|----|-----------------------|---------|--------|------------------------------|-------|
-| E1 | `GET /api/buses/{id}` | `Bus`   | change | `GET /api/bus/vehicles/{id}` |       |
+| ID | Current path          | Returns | Action | New path                            | Notes |
+|----|-----------------------|---------|--------|-------------------------------------|-------|
+| E1 | `GET /api/buses/{id}` | `Bus`   | change | `GET /api/bus/vehicles/{vehicleId}` |       |
 
 ### Bus routes
 
-| ID | Current path                                               | Returns             | Action | New path                                                     | Notes                                      |
-|----|------------------------------------------------------------|---------------------|--------|--------------------------------------------------------------|--------------------------------------------|
-| E2 | `GET /api/routes`                                          | `List<Route>`       | change | `GET /api/bus/routes`                                        |                                            |
-| E3 | `GET /api/routes/{routeId}/directions`                     | `List<String>`      | change | `GET /api/bus/routes/{routeId}/directions`                   |                                            |
-| E4 | `GET /api/routes/{routeId}/directions/{direction}/stops`   | `List<Stop>`        | change | `GET /api/bus/routes/{routeId}/directions/{direction}/stops` | `/stops` will also be a top-level resource |
-| E5 | `GET /api/routes/{routeId}/directions/{direction}/detours` | `List<Detour>`      | remove |                                                              | `/detours` will be a top-level resource    |
-| E6 | `GET /api/routes/{routeId}/stops/{stopId}/arrivals`        | `List<StopArrival>` | remove |                                                              | `/arrivals` will be under `/stops `        |
+| ID | Current path                                               | Returns             | Action | New path                                                     | Notes                                               |
+|----|------------------------------------------------------------|---------------------|--------|--------------------------------------------------------------|-----------------------------------------------------|
+| E2 | `GET /api/routes`                                          | `List<Route>`       | change | `GET /api/bus/routes`                                        |                                                     |
+| E3 | `GET /api/routes/{routeId}/directions`                     | `List<String>`      | change | `GET /api/bus/routes/{routeId}/directions`                   |                                                     |
+| E4 | `GET /api/routes/{routeId}/directions/{direction}/stops`   | `List<Stop>`        | change | `GET /api/bus/routes/{routeId}/directions/{direction}/stops` | `/stops` will also be a top-level resource          |
+| E5 | `GET /api/routes/{routeId}/directions/{direction}/detours` | `List<Detour>`      | remove |                                                              | `/detours` will be a top-level resource             |
+| E6 | `GET /api/routes/{routeId}/stops/{stopId}/arrivals`        | `List<StopArrival>` | remove |                                                              | `/arrivals` will be under `/stops ` and `/vehicles` |
 
 ### Trains
 
@@ -44,10 +44,15 @@ Where each current endpoint ends up. **Action:** keep / move / change / merge / 
 
 Only endpoints with no current equivalent. Moved or renamed ones stay in section 1.
 
-| ID | New path               | Returns        | Purpose                                                                                                                      |
-|----|------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------|
-| N1 | `GET /api/bus/detours` | `List<Detour>` | A new top-level resource that allows for retrieveing all detours instead of just those associated with a route and direction |
-| N2 | `GET /api/bus/stops`   | `List<Stop>`    | A new top-level resource that allows for retrieveing all stops instead of just those associated with a route and direction   |
+| ID | New path                                         | Returns          | Purpose                                                                                                                      |
+|----|--------------------------------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------|
+| N1 | `GET /api/bus/detours`                           | `List<Detour>`   | A new top-level resource that allows for retrieveing all detours instead of just those associated with a route and direction |
+| N2 | `GET /api/bus/stops`                             | `List<Stop>`     | A new top-level resource that allows for retrieveing all stops instead of just those associated with a route and direction   |
+| N3 | `GET /api/bus/stops/{stopId}/arrivals`           | `List<Arrival>`  | A more generic bus stop arrival endpoint that does not require route ID and direction, though those can be used as filters   |
+| N4 | `GET /api/bus/vehicles/{vehicleId}/arrivals`     | `List<Arrival>`  | A "follow-like" endpoint where you can follow a specific bus' arrivals                                                       |
+| N5 | `GET /api/train/stations/{stationId}/platforms`  | `List<Platform>` | An endpoint for retrieving a station's sides/platforms (technically stop ID in the CTA API)                                  |
+| N6 | `GET /api/train/platforms/{platformId}/arrivals` | `List<Arrival>`  | An endpoint for retrieving arrivals on a specific platform (stop ID in the CTA API)                                          |
+| N7 | `GET /api/train/locations`                       | `List<Location>` | An endpoint for retrieving train locations, filterable by line. Not sure if there is a better name for this                  |
 
 ## 3. New resource layout
 
