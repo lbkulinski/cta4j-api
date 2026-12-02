@@ -74,8 +74,32 @@ The full set of paths after the changes, from both sections above. Tag each with
 
 ```
 /api
-├── 
-└── 
+├── /bus
+│   ├── /routes                                  (R1)
+│   │   └── /{routeId}
+│   │       └── /directions                      (R2)
+│   │           └── /{direction}
+│   │               └── /stops                   (R3)
+│   ├── /stops                                   (N2)
+│   │   └── /{stopId}
+│   │       └── /arrivals                        (N3)
+│   ├── /vehicles
+│   │   └── /{vehicleId}                         (B1)
+│   │       └── /arrivals                        (N4)
+│   └── /detours                                 (N1)
+├── /train
+│   ├── /runs
+│   │   └── /{run}                               (T1)
+│   ├── /stations                                (S1)
+│   │   └── /{stationId}
+│   │       ├── /arrivals                        (S2)
+│   │       └── /platforms                       (M1)
+│   ├── /platforms
+│   │   └── /{platformId}
+│   │       └── /arrivals                        (M2)
+│   └── /locations                               (M3)
+├── /services                                    (O1)
+└── /alerts                                      (O2)
 ```
 
 ## 4. Endpoint details
