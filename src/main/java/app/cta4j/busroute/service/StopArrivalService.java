@@ -29,7 +29,7 @@ public final class StopArrivalService {
 
         List<com.cta4j.bus.model.StopArrival> arrivals = this.busClient.getStopArrivals(route, stopId);
 
-        if ((arrivals == null) || arrivals.isEmpty()) {
+        if (arrivals == null) {
             return List.of();
         }
 

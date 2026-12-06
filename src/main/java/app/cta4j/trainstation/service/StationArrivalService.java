@@ -27,7 +27,7 @@ public final class StationArrivalService {
 
         List<com.cta4j.train.model.StationArrival> arrivals = this.trainClient.getStationArrivals(stationId);
 
-        if ((arrivals == null) || arrivals.isEmpty()) {
+        if (arrivals == null) {
             return List.of();
         }
 

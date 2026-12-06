@@ -29,7 +29,7 @@ public final class DetourService {
 
         List<com.cta4j.bus.model.Detour> detours = this.busClient.getDetours(routeId, direction);
 
-        if ((detours == null) || detours.isEmpty()) {
+        if (detours == null) {
             return List.of();
         }
 
