@@ -22,6 +22,8 @@ app:
       - https://chat.openai.com
       - https://ctasmokers.com
       - https://www.ctasmokers.com
+      - https://cta4j-front-end.pages.dev
+      - https://*.cta4j-front-end.pages.dev
     allowed-methods:
       - GET
       - OPTIONS
