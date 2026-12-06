@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.12] - 2026-12-05
+
+### Added
+
+- Allow CORS requests from the Cloudflare Pages production and preview deployments of `cta4j-front-end` (`https://cta4j-front-end.pages.dev` and `https://*.cta4j-front-end.pages.dev`).
+
+### Changed
+
+- CORS configuration now uses `allowedOriginPatterns` so allowed origins can contain wildcards.
+- Fix the bus arrivals example in the README.
+- Add `FUNDING.yml`.
+- Bump `software.amazon.awssdk:bom` from `2.59.10` to `2.59.12`.
+
 ## [1.0.11] - 2026-11-29
 
 ### Security
@@ -137,7 +150,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of API.
 
-[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.11...HEAD
+[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.12...HEAD
+[1.0.12]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.11...v1.0.12
 [1.0.11]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.8...v1.0.9

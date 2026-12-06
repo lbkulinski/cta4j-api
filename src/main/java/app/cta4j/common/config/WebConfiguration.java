@@ -25,7 +25,7 @@ public class WebConfiguration implements WebMvcConfigurer {
                                                      .toArray(String[]::new);
 
         registry.addMapping("/**")
-                .allowedOrigins(allowedOrigins)
+                .allowedOriginPatterns(allowedOrigins)
                 .allowedMethods(allowedMethods)
                 .allowedHeaders(allowedHeaders)
                 .allowCredentials(false)
