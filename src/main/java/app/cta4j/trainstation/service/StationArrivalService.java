@@ -4,9 +4,7 @@ import app.cta4j.trainstation.dto.StationArrival;
 import app.cta4j.trainstation.mapper.StationArrivalMapper;
 import com.cta4j.train.client.TrainClient;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Objects;
@@ -29,8 +27,8 @@ public final class StationArrivalService {
 
         List<com.cta4j.train.model.StationArrival> arrivals = this.trainClient.getStationArrivals(stationId);
 
-        if ((arrivals == null) || arrivals.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        if (arrivals == null) {
+            return List.of();
         }
 
         return arrivals.stream()

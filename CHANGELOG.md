@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.13] - 2026-12-06
+
+### Changed
+
+- Bus stop arrivals, bus route detours, and train station arrivals endpoints now return an empty list instead of `404 Not Found` when there are no results.
+
 ## [1.0.12] - 2026-12-05
 
 ### Added
@@ -150,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of API.
 
-[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.12...HEAD
+[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.13...HEAD
+[1.0.13]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.12...v1.0.13
 [1.0.12]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.11...v1.0.12
 [1.0.11]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.9...v1.0.10

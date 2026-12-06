@@ -4,9 +4,7 @@ import app.cta4j.busroute.dto.StopArrival;
 import app.cta4j.busroute.mapper.StopArrivalMapper;
 import com.cta4j.bus.client.BusClient;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Objects;
@@ -31,8 +29,8 @@ public final class StopArrivalService {
 
         List<com.cta4j.bus.model.StopArrival> arrivals = this.busClient.getStopArrivals(route, stopId);
 
-        if ((arrivals == null) || arrivals.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        if (arrivals == null) {
+            return List.of();
         }
 
         return arrivals.stream()

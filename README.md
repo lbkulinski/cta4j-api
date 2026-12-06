@@ -88,6 +88,7 @@ curl -s https://api.cta4j.app/api/routes/22/stops/1926/arrivals | jq '[.[] | {ro
 
 * **Timestamps**: ISO‑8601 UTC (e.g., `2025‑10‑25T18:41:00Z`)
 * **Units**: Distances in feet; headings in degrees
+* **Empty results**: List endpoints (e.g., arrivals) return `200` with an empty array when there is nothing to show; `404` is reserved for unknown resources
 * **Flags**: Boolean fields like `approaching`, `delayed`, `scheduled` simplify UI logic
 
 ---
