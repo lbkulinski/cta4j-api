@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Allow crawlers to fetch `/api/` in `robots.txt` so search engines can render the front end. The rest of the host stays disallowed.
 - Send `X-Robots-Tag: noindex` on `/api/` responses so they are not listed in search results.
+- Bump `software.amazon.awssdk:bom` from `2.59.12` to `2.60.0`.
+- Bump `aws-actions/configure-aws-credentials` from `6.3.1` to `6.3.2`.
+- Bump `softprops/action-gh-release` from `3.0.4` to `3.0.5`.
 
 ## [1.0.13] - 2026-12-06
 
