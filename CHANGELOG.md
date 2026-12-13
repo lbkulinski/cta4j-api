@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.14] - 2026-12-13
+
+### Changed
+
+- Allow crawlers to fetch `/api/` in `robots.txt` so search engines can render the front end. The rest of the host stays disallowed.
+- Send `X-Robots-Tag: noindex` on `/api/` responses so they are not listed in search results.
+
 ## [1.0.13] - 2026-12-06
 
 ### Changed
@@ -156,7 +163,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of API.
 
-[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.13...HEAD
+[Unreleased]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.14...HEAD
+[1.0.14]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.13...v1.0.14
 [1.0.13]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.12...v1.0.13
 [1.0.12]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.11...v1.0.12
 [1.0.11]: https://github.com/lbkulinski/cta4j-api/compare/v1.0.10...v1.0.11

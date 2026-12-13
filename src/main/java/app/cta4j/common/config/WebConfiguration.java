@@ -1,9 +1,14 @@
 package app.cta4j.common.config;
 
 import app.cta4j.common.config.properties.CorsProperties;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
@@ -30,5 +35,23 @@ public class WebConfiguration implements WebMvcConfigurer {
                 .allowedHeaders(allowedHeaders)
                 .allowCredentials(false)
                 .maxAge(3600);
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        var interceptor = new HandlerInterceptor() {
+            @Override
+            public boolean preHandle(
+                @NonNull HttpServletRequest request,
+                HttpServletResponse response,
+                @NonNull Object handler
+            ) {
+                response.setHeader("X-Robots-Tag", "noindex");
+
+                return true;
+            }
+        };
+
+        registry.addInterceptor(interceptor).addPathPatterns("/api/**");
     }
 }
