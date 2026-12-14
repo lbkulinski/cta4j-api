@@ -104,398 +104,9 @@ The full set of paths after the changes, from both sections above. Tag each with
 └── /alerts                                      (O2)
 ```
 
-## 4. Endpoint details
+## 4. Cross-cutting decisions
 
-Only for endpoints that are new or whose parameters, response or errors change. A path-only move needs just its row in section 1.
-
-### 4.1 Changed endpoints
-
-#### B1 : `GET /v1/bus/vehicles/{vehicleId}`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response changes:**
-
-**Error changes:**
-
-#### R1 : `GET /v1/bus/routes`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response changes:**
-
-**Error changes:**
-
-#### R2 : `GET /v1/bus/routes/{routeId}/directions`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response changes:**
-
-**Error changes:**
-
-#### T1 : `GET /v1/train/runs/{run}`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response changes:**
-
-**Error changes:**
-
-#### S1 : `GET /v1/train/stations`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response changes:**
-
-**Error changes:**
-
-#### S2 : `GET /v1/train/stations/{stationId}/arrivals`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response changes:**
-
-**Error changes:**
-
-### 4.2 New endpoints
-
-#### N1 : `GET /v1/bus/routes/{routeId}`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### N2 : `GET /v1/bus/detours`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### N3 : `GET /v1/bus/stops`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### N4 : `GET /v1/bus/stops/{stopId}/arrivals`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### N5 : `GET /v1/bus/vehicles`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### N6 : `GET /v1/bus/vehicles/{vehicleId}/arrivals`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### M1 : `GET /v1/train/stations/{stationId}`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### M2 : `GET /v1/train/stations/{stationId}/platforms`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### M3 : `GET /v1/train/platforms/{platformId}`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### M4 : `GET /v1/train/platforms/{platformId}/arrivals`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### M5 : `GET /v1/train/locations`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### O1 : `GET /v1/services`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-#### O2 : `GET /v1/alerts`
-
-**Why:**
-
-**Parameters**
-
-| Name | In (path/query/header) | Type | Required | Notes |
-|------|------------------------|------|----------|-------|
-| | | | | |
-
-**Response `200`**
-
-```json
-{
-}
-```
-
-**Errors**
-
-| Status | When |
-|--------|------|
-| | |
-
-## 5. Cross-cutting decisions
+Decide these first; most per-endpoint error rows and model fields follow from them.
 
 - **Versioning** (`/api/v2/...`, header, or none):
 - **Naming** (resource names, path and query parameters):
@@ -505,12 +116,622 @@ Only for endpoints that are new or whose parameters, response or errors change. 
 - **Pagination / filtering / sorting:**
 - **Caching:**
 
-## 6. Migration
+## 5. Models
 
-- **Breaking changes:**
+Response shapes are defined once here; endpoints in section 6 link to them.
+
+### 5.1 New models
+
+Models that replace a current one have a **Was** column holding the current field each new field comes from
+(`id`, or `coordinates.heading` if it moved), or `—` if the field is new. Current fields that are dropped go under
+**Removed**, with where to get them now (e.g. `arrivals` → use N6). Note any change in a field's meaning or
+nullability in **Notes**, since a matching **Was** won't show it.
+
+#### Vehicle
+
+_Replaces [`Bus`](#52-current-models-reference)_ · Returned by B1, N5
+
+| Field         | Type          | Nullable | Was     | Notes               |
+|---------------|---------------|----------|---------|---------------------|
+| `id`          | `String`      | No       |         |                     |
+| `routeId`     | `String`      | No       | `route` |                     |
+| `destination` | `String`      | No       |         |                     |
+| `coordinates` | `Coordinates` | No       |         |                     |
+| `delayed`     | `boolean`     | No       |         | No longer `Boolean` |
+
+**Removed:**
+- `arrivals` → use N6
+
+```json
+{
+  "id": "1612",
+  "routeId": "77",
+  "destination": "Cumberland",
+  "coordinates": {
+    "latitude": 41.9380980900356,
+    "longitude": -87.6374549865723,
+    "heading": 165
+  },
+  "delayed": false
+}
+```
+
+#### Route
+
+_Replaces [`Route`](#52-current-models-reference)_ · Returned by R1, N1
+
+| Field | Type | Nullable | Was | Notes |
+|-------|------|----------|-----|-------|
+|       |      |          |     |       |
+
+**Removed:**
+
+```json
+{
+}
+```
+
+#### Stop
+
+_Replaces [`Stop`](#52-current-models-reference)_ · Returned by N3
+
+| Field | Type | Nullable | Was | Notes |
+|-------|------|----------|-----|-------|
+|       |      |          |     |       |
+
+**Removed:**
+
+```json
+{
+}
+```
+
+#### Detour
+
+_Replaces [`Detour`, `DetourRouteDirection`](#52-current-models-reference)_ · Returned by N2
+
+| Field | Type | Nullable | Was | Notes |
+|-------|------|----------|-----|-------|
+|       |      |          |     |       |
+
+**Removed:**
+
+```json
+{
+}
+```
+
+#### Arrival
+
+_Replaces [`StopArrival`, `UpcomingBusArrival`, `StationArrival`, `UpcomingTrainArrival`](#52-current-models-reference)_
+· Returned by N4, N6, S2, M4
+
+| Field | Type | Nullable | Was | Notes |
+|-------|------|----------|-----|-------|
+|       |      |          |     |       |
+
+**Removed:**
+
+```json
+{
+}
+```
+
+#### Train _(name TBD)_
+
+_Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Returned by T1
+
+| Field | Type | Nullable | Was | Notes |
+|-------|------|----------|-----|-------|
+|       |      |          |     |       |
+
+**Removed:**
+
+```json
+{
+}
+```
+
+#### Station
+
+_Replaces [`Station`](#52-current-models-reference)_ · Returned by S1, M1
+
+| Field | Type | Nullable | Was | Notes |
+|-------|------|----------|-----|-------|
+|       |      |          |     |       |
+
+**Removed:**
+
+```json
+{
+}
+```
+
+#### Platform
+
+Returned by M2, M3
+
+| Field | Type | Nullable | Notes |
+|-------|------|----------|-------|
+|       |      |          |       |
+
+```json
+{
+}
+```
+
+#### Location
+
+Returned by M5
+
+| Field | Type | Nullable | Notes |
+|-------|------|----------|-------|
+|       |      |          |       |
+
+```json
+{
+}
+```
+
+#### Service
+
+Returned by O1
+
+| Field | Type | Nullable | Notes |
+|-------|------|----------|-------|
+|       |      |          |       |
+
+```json
+{
+}
+```
+
+#### Alert
+
+Returned by O2
+
+| Field | Type | Nullable | Notes |
+|-------|------|----------|-------|
+|       |      |          |       |
+
+```json
+{
+}
+```
+
+### 5.2 Current models (reference)
+
+The current DTOs, for the **Was** columns. Fields are `String` unless typed. All fields are currently
+non-null.
+
+| Model                  | Fields                                                                                                                                                                                                                                                                                         | Returned by    |
+|------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| `Bus`                  | `id`, `route`, `destination`, `delayed: Boolean`, `coordinates: BusCoordinates`, `arrivals: List<UpcomingBusArrival>`                                                                                                                                                                          | B1             |
+| `BusCoordinates`       | `latitude: BigDecimal`, `longitude: BigDecimal`, `heading: Integer`                                                                                                                                                                                                                            | via `Bus`      |
+| `UpcomingBusArrival`   | `predictionType: BusPredictionType`, `stopName`, `stopId`, `vehicleId`, `distanceToStop: BigInteger`, `route`, `routeDesignator`, `routeDirection`, `destination`, `arrivalTime: Instant`, `delayed: Boolean`                                                                                  | via `Bus`      |
+| `StopArrival`          | Same fields as `UpcomingBusArrival`                                                                                                                                                                                                                                                            | R5             |
+| `Route`                | `id`, `name`                                                                                                                                                                                                                                                                                   | R1             |
+| `Stop`                 | `id`, `name`                                                                                                                                                                                                                                                                                   | R3             |
+| `Detour`               | `id`, `version`, `active: Boolean`, `description`, `routeDirections: List<DetourRouteDirection>`, `startTime: Instant`, `endTime: Instant`                                                                                                                                                      | R4             |
+| `DetourRouteDirection` | `route`, `direction`                                                                                                                                                                                                                                                                           | via `Detour`   |
+| `Train`                | `coordinates: TrainCoordinates`, `arrivals: List<UpcomingTrainArrival>`                                                                                                                                                                                                                        | T1             |
+| `TrainCoordinates`     | `latitude: BigDecimal`, `longitude: BigDecimal`, `heading: Integer`                                                                                                                                                                                                                            | via `Train`    |
+| `UpcomingTrainArrival` | `stationId`, `stopId`, `stationName`, `stopDescription`, `run`, `route: TrainRoute`, `destinationStopId`, `destinationName`, `direction: Integer`, `predictionTime: Instant`, `arrivalTime: Instant`, `approaching: Boolean`, `scheduled: Boolean`, `delayed: Boolean`, `faulted: Boolean`, `flags` | via `Train`    |
+| `StationArrival`       | `UpcomingTrainArrival` fields + `latitude: BigDecimal`, `longitude: BigDecimal`, `heading: Integer`                                                                                                                                                                                            | S2             |
+| `Station`              | `id`, `name`                                                                                                                                                                                                                                                                                   | S1             |
+
+**Enums**
+
+- `BusPredictionType`: `ARRIVAL`, `DEPARTURE`
+- `TrainRoute`: `RED`, `BLUE`, `BROWN`, `GREEN`, `ORANGE`, `PURPLE`, `PINK`, `YELLOW`, `N_A`
+
+## 6. Endpoint details
+
+One entry per endpoint, in resource-layout order. Endpoints that replace a current one have a _Replaces_ line and a
+**Breaking changes vs current** list; the spec above that list is the full new contract. Error rows use the conventions
+from section 4.
+
+### 6.1 Bus
+
+#### R1 : `GET /v1/bus/routes`
+
+_Replaces `GET /api/routes`_
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Route`](#route)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+**Breaking changes vs current**
+
+- Path: `/api/routes` → `/v1/bus/routes`
+
+#### N1 : `GET /v1/bus/routes/{routeId}`
+
+**Why:**
+
+**Parameters**
+
+| Name    | In (path/query/header) | Type   | Required | Notes |
+|---------|------------------------|--------|----------|-------|
+| routeId | path                   | String | Yes      |       |
+
+**Response `200`:** [`Route`](#route)
+
+**Errors**
+
+| When               | Status | Notes |
+|--------------------|--------|-------|
+| Unknown `routeId`  |        |       |
+
+#### R2 : `GET /v1/bus/routes/{routeId}/directions`
+
+_Replaces `GET /api/routes/{routeId}/directions`_
+
+**Why:**
+
+**Parameters**
+
+| Name    | In (path/query/header) | Type   | Required | Notes |
+|---------|------------------------|--------|----------|-------|
+| routeId | path                   | String | Yes      |       |
+
+**Response `200`:** TBD (currently `List<String>`)
+
+**Errors**
+
+| When                              | Status | Notes           |
+|-----------------------------------|--------|-----------------|
+| Unknown `routeId`                 |        | Currently `404` |
+| Valid route, no directions found  |        | Currently `404` |
+
+**Breaking changes vs current**
+
+- Path: `/api/routes/{routeId}/directions` → `/v1/bus/routes/{routeId}/directions`
+
+#### N3 : `GET /v1/bus/stops`
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Stop`](#stop)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+#### N4 : `GET /v1/bus/stops/{stopId}/arrivals`
+
+**Why:**
+
+**Parameters**
+
+| Name   | In (path/query/header) | Type   | Required | Notes |
+|--------|------------------------|--------|----------|-------|
+| stopId | path                   | String | Yes      |       |
+
+**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+
+**Errors**
+
+| When                      | Status | Notes |
+|---------------------------|--------|-------|
+| Unknown `stopId`          |        |       |
+| Valid stop, no arrivals   |        |       |
+
+#### N5 : `GET /v1/bus/vehicles`
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Vehicle`](#vehicle)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+#### B1 : `GET /v1/bus/vehicles/{vehicleId}`
+
+_Replaces `GET /api/buses/{id}`_
+
+**Why:**
+
+Get a single vehicle by its ID
+
+**Parameters**
+
+| Name      | In (path/query/header) | Type   | Required | Notes |
+|-----------|------------------------|--------|----------|-------|
+| vehicleId | path                   | String | Yes      |       |
+
+**Response `200`:** [`Vehicle`](#vehicle)
+
+**Errors**
+
+| When                | Status | Notes           |
+|---------------------|--------|-----------------|
+| Unknown `vehicleId` |        | Currently `404` |
+
+**Breaking changes vs current**
+
+- Path: `/api/buses/{id}` → `/v1/bus/vehicles/{vehicleId}`
+- Response type: `Bus` → [`Vehicle`](#vehicle)
+
+#### N6 : `GET /v1/bus/vehicles/{vehicleId}/arrivals`
+
+**Why:**
+
+**Parameters**
+
+| Name      | In (path/query/header) | Type   | Required | Notes |
+|-----------|------------------------|--------|----------|-------|
+| vehicleId | path                   | String | Yes      |       |
+
+**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+
+**Errors**
+
+| When                        | Status | Notes |
+|-----------------------------|--------|-------|
+| Unknown `vehicleId`         |        |       |
+| Valid vehicle, no arrivals  |        |       |
+
+#### N2 : `GET /v1/bus/detours`
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Detour`](#detour)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+### 6.2 Train
+
+#### T1 : `GET /v1/train/runs/{run}`
+
+_Replaces `GET /api/trains/{run}`_
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type   | Required | Notes |
+|------|------------------------|--------|----------|-------|
+| run  | path                   | String | Yes      |       |
+
+**Response `200`:** TBD (currently `Train`; see [Train](#train-name-tbd))
+
+**Errors**
+
+| When          | Status | Notes           |
+|---------------|--------|-----------------|
+| Unknown `run` |        | Currently `404` |
+
+**Breaking changes vs current**
+
+- Path: `/api/trains/{run}` → `/v1/train/runs/{run}`
+
+#### S1 : `GET /v1/train/stations`
+
+_Replaces `GET /api/stations`_
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Station`](#station)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+**Breaking changes vs current**
+
+- Path: `/api/stations` → `/v1/train/stations`
+
+#### M1 : `GET /v1/train/stations/{stationId}`
+
+**Why:**
+
+**Parameters**
+
+| Name      | In (path/query/header) | Type   | Required | Notes |
+|-----------|------------------------|--------|----------|-------|
+| stationId | path                   | String | Yes      |       |
+
+**Response `200`:** [`Station`](#station)
+
+**Errors**
+
+| When                | Status | Notes |
+|---------------------|--------|-------|
+| Unknown `stationId` |        |       |
+
+#### S2 : `GET /v1/train/stations/{stationId}/arrivals`
+
+_Replaces `GET /api/stations/{stationId}/arrivals`_
+
+**Why:**
+
+**Parameters**
+
+| Name      | In (path/query/header) | Type   | Required | Notes |
+|-----------|------------------------|--------|----------|-------|
+| stationId | path                   | String | Yes      |       |
+
+**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+
+**Errors**
+
+| When                       | Status | Notes           |
+|----------------------------|--------|-----------------|
+| Unknown `stationId`        |        | Currently `404` |
+| Valid station, no arrivals |        | Currently `404` |
+
+**Breaking changes vs current**
+
+- Path: `/api/stations/{stationId}/arrivals` → `/v1/train/stations/{stationId}/arrivals`
+- Response type: `StationArrival` → [`Arrival`](#arrival)
+
+#### M2 : `GET /v1/train/stations/{stationId}/platforms`
+
+**Why:**
+
+**Parameters**
+
+| Name      | In (path/query/header) | Type   | Required | Notes |
+|-----------|------------------------|--------|----------|-------|
+| stationId | path                   | String | Yes      |       |
+
+**Response `200`:** `List<`[`Platform`](#platform)`>`
+
+**Errors**
+
+| When                | Status | Notes |
+|---------------------|--------|-------|
+| Unknown `stationId` |        |       |
+
+#### M3 : `GET /v1/train/platforms/{platformId}`
+
+**Why:**
+
+**Parameters**
+
+| Name       | In (path/query/header) | Type   | Required | Notes |
+|------------|------------------------|--------|----------|-------|
+| platformId | path                   | String | Yes      |       |
+
+**Response `200`:** [`Platform`](#platform)
+
+**Errors**
+
+| When                 | Status | Notes |
+|----------------------|--------|-------|
+| Unknown `platformId` |        |       |
+
+#### M4 : `GET /v1/train/platforms/{platformId}/arrivals`
+
+**Why:**
+
+**Parameters**
+
+| Name       | In (path/query/header) | Type   | Required | Notes |
+|------------|------------------------|--------|----------|-------|
+| platformId | path                   | String | Yes      |       |
+
+**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+
+**Errors**
+
+| When                        | Status | Notes |
+|-----------------------------|--------|-------|
+| Unknown `platformId`        |        |       |
+| Valid platform, no arrivals |        |       |
+
+#### M5 : `GET /v1/train/locations`
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Location`](#location)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+### 6.3 Services and alerts
+
+#### O1 : `GET /v1/services`
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Service`](#service)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+#### O2 : `GET /v1/alerts`
+
+**Why:**
+
+**Parameters**
+
+| Name | In (path/query/header) | Type | Required | Notes |
+|------|------------------------|------|----------|-------|
+|      |                        |      |          |       |
+
+**Response `200`:** `List<`[`Alert`](#alert)`>`
+
+**Errors**
+
+| When | Status | Notes |
+|------|--------|-------|
+|      |        |       |
+
+## 7. Migration
+
+- **Breaking changes** (roll-up of each endpoint's **Breaking changes vs current** list and the removed endpoints R3–R5):
 - **Old paths** (removed immediately, redirected, or deprecated for a period):
 - **Docs to update** (`README.md`, `CHANGELOG.md`):
 
 ## Open questions
 
-- [ ]
+- [ ] Do bus and train arrivals share one `Arrival` model, or split into `BusArrival` / `TrainArrival`?
+- [ ] What does T1 (`/runs/{run}`) return now that arrivals and locations have their own endpoints?
+- [ ] Should R2 return a `Direction` model instead of `List<String>`?
