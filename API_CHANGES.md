@@ -160,14 +160,21 @@ _Replaces [`Bus`](#52-current-models-reference)_ · Returned by B1, N5
 
 _Replaces [`Route`](#52-current-models-reference)_ · Returned by R1, N1
 
-| Field | Type | Nullable | Was | Notes |
-|-------|------|----------|-----|-------|
-|       |      |          |     |       |
+| Field        | Type     | Nullable | Was | Notes |
+|--------------|----------|----------|-----|-------|
+| `id`         | `String` | No       |     |       |
+| `name`       | `String` | No       |     |       |
+| `color`      | `String` | No       |     |       |
+| `designator` | `String` | No       |     |       |
 
 **Removed:**
 
 ```json
 {
+  "id": "36",
+  "name": "Broadway",
+  "color": "#cc66ff",
+  "designator": "36"
 }
 ```
 
@@ -175,9 +182,16 @@ _Replaces [`Route`](#52-current-models-reference)_ · Returned by R1, N1
 
 _Replaces [`Stop`](#52-current-models-reference)_ · Returned by N3
 
-| Field | Type | Nullable | Was | Notes |
-|-------|------|----------|-----|-------|
-|       |      |          |     |       |
+| Field            | Type            | Nullable | Was | Notes |
+|------------------|-----------------|----------|-----|-------|
+| `id`             | `String`        | No       |     |       |
+| `name`           | `String`        | No       |     |       |
+| `latitude`       | `BigDecimal`    | No       |     |       |
+| `longitude`      | `BigDecimal`    | No       |     |       |
+| `detoursAdded`   | `List<Integer>` | Yes      |     |       |
+| `detoursRemoved` | `List<Integer>` | Yes      |     |       |
+| `gtfsSequence`   | `Integer`       | Yes      |     |       |
+| `adaAccessible`  | `Boolean`       | Yes      |     |       |
 
 **Removed:**
 
