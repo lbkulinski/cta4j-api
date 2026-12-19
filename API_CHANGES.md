@@ -208,14 +208,32 @@ _Replaces [`Stop`](#52-current-models-reference)_ · Returned by N3
 
 _Replaces [`Detour`, `DetourRouteDirection`](#52-current-models-reference)_ · Returned by N2
 
-| Field | Type | Nullable | Was | Notes |
-|-------|------|----------|-----|-------|
-|       |      |          |     |       |
+| Field             | Type                   | Nullable | Was               | Notes                                                                 |
+|-------------------|------------------------|----------|-------------------|-----------------------------------------------------------------------|
+| `id`              | `String`               | No       | `id`              |                                                                       |
+| `version`         | `String`               | No       | `version`         |                                                                       |
+| `active`          | `boolean`              | No       | `active`          | No longer `Boolean`                                                   |
+| `description`     | `String`               | No       | `description`     |                                                                       |
+| `routeDirections` | `List<RouteDirection>` | No       | `routeDirections` | Element type was `DetourRouteDirection`; its `route` is now `routeId` |
+| `startTime`       | `Instant`              | No       | `startTime`       |                                                                       |
+| `endTime`         | `Instant`              | No       | `endTime`         |                                                                       |
 
 **Removed:**
 
 ```json
 {
+  "id": "3A83B010-11F1-4356-BB0F-8D5739F798B6",
+  "version": "3",
+  "active": true,
+  "description": "030_NB_B634-26",
+  "routeDirections": [
+    {
+      "routeId": "30",
+      "direction": "Northbound"
+    }
+  ],
+  "startTime": "2026-12-14T12:00:00Z",
+  "endTime": "2026-12-20T05:45:00Z"
 }
 ```
 
