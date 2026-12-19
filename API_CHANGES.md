@@ -123,7 +123,7 @@ Response shapes are defined once here; endpoints in section 6 link to them.
 ### 5.1 New models
 
 Models that replace a current one have a **Was** column holding the current field each new field comes from
-(`id`, or `coordinates.heading` if it moved), or `—` if the field is new. Current fields that are dropped go under
+(`id`, or `coordinates.heading` if it moved), and is empty if the field is new. Current fields that are dropped go under
 **Removed**, with where to get them now (e.g. `arrivals` → use N6). Note any change in a field's meaning or
 nullability in **Notes**, since a matching **Was** won't show it.
 
@@ -131,13 +131,13 @@ nullability in **Notes**, since a matching **Was** won't show it.
 
 _Replaces [`Bus`](#52-current-models-reference)_ · Returned by B1, N5
 
-| Field         | Type          | Nullable | Was     | Notes               |
-|---------------|---------------|----------|---------|---------------------|
-| `id`          | `String`      | No       |         |                     |
-| `routeId`     | `String`      | No       | `route` |                     |
-| `destination` | `String`      | No       |         |                     |
-| `coordinates` | `Coordinates` | No       |         |                     |
-| `delayed`     | `boolean`     | No       |         | No longer `Boolean` |
+| Field         | Type          | Nullable | Was           | Notes               |
+|---------------|---------------|----------|---------------|---------------------|
+| `id`          | `String`      | No       | `id`          |                     |
+| `routeId`     | `String`      | No       | `route`       |                     |
+| `destination` | `String`      | No       | `destination` |                     |
+| `coordinates` | `Coordinates` | No       | `coordinates` |                     |
+| `delayed`     | `boolean`     | No       | `delayed`     | No longer `Boolean` |
 
 **Removed:**
 - `arrivals` → use N6
@@ -160,12 +160,12 @@ _Replaces [`Bus`](#52-current-models-reference)_ · Returned by B1, N5
 
 _Replaces [`Route`](#52-current-models-reference)_ · Returned by R1, N1
 
-| Field        | Type     | Nullable | Was | Notes |
-|--------------|----------|----------|-----|-------|
-| `id`         | `String` | No       |     |       |
-| `name`       | `String` | No       |     |       |
-| `color`      | `String` | No       |     |       |
-| `designator` | `String` | No       |     |       |
+| Field        | Type     | Nullable | Was    | Notes |
+|--------------|----------|----------|--------|-------|
+| `id`         | `String` | No       | `id`   |       |
+| `name`       | `String` | No       | `name` |       |
+| `color`      | `String` | No       |        |       |
+| `designator` | `String` | No       |        |       |
 
 **Removed:**
 
@@ -182,21 +182,25 @@ _Replaces [`Route`](#52-current-models-reference)_ · Returned by R1, N1
 
 _Replaces [`Stop`](#52-current-models-reference)_ · Returned by N3
 
-| Field            | Type            | Nullable | Was | Notes |
-|------------------|-----------------|----------|-----|-------|
-| `id`             | `String`        | No       |     |       |
-| `name`           | `String`        | No       |     |       |
-| `latitude`       | `BigDecimal`    | No       |     |       |
-| `longitude`      | `BigDecimal`    | No       |     |       |
-| `detoursAdded`   | `List<Integer>` | Yes      |     |       |
-| `detoursRemoved` | `List<Integer>` | Yes      |     |       |
-| `gtfsSequence`   | `Integer`       | Yes      |     |       |
-| `adaAccessible`  | `Boolean`       | Yes      |     |       |
+| Field            | Type            | Nullable | Was    | Notes |
+|------------------|-----------------|----------|--------|-------|
+| `id`             | `String`        | No       | `id`   |       |
+| `name`           | `String`        | No       | `name` |       |
+| `latitude`       | `BigDecimal`    | No       |        |       |
+| `longitude`      | `BigDecimal`    | No       |        |       |
+| `detoursAdded`   | `List<Integer>` | Yes      |        |       |
+| `detoursRemoved` | `List<Integer>` | Yes      |        |       |
+| `gtfsSequence`   | `Integer`       | Yes      |        |       |
+| `adaAccessible`  | `Boolean`       | Yes      |        |       |
 
 **Removed:**
 
 ```json
 {
+  "id": "1922",
+  "name": "Clark & School/Aldine",
+  "latitude": 41.941617,
+  "longitude": -87.652007999998
 }
 ```
 
