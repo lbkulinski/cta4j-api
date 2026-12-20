@@ -237,10 +237,35 @@ _Replaces [`Detour`, `DetourRouteDirection`](#52-current-models-reference)_ · R
 }
 ```
 
-#### Arrival
+#### Arrival (bus)
 
-_Replaces [`StopArrival`, `UpcomingBusArrival`, `StationArrival`, `UpcomingTrainArrival`](#52-current-models-reference)_
-· Returned by N4, N6, S2, M4
+_Replaces [`StopArrival`, `UpcomingBusArrival`](#52-current-models-reference)_
+· Returned by N4, N6
+
+| Field            | Type          | Nullable | Was | Notes                         |
+|------------------|---------------|----------|-----|-------------------------------|
+| `type`           | `ArrivalType` | No       |     | This is for arrival/departure |
+| `stop`           | `Stop`        | No       |     |                               |
+| `vehicleId`      | `String`      | No       |     |                               |
+| `distanceToStop` | `BigInteger`  | No       |     |                               |
+| `route`          | `Route`       | No       |     |                               |
+| `destination`    | `String`      | No       |     |                               |
+| `arrivalTime`    | `Instant`     | No       |     |                               |
+| `delayed`        | `Boolean`     | Yes      |     |                               |
+
+TODO: look into which metadata fields to add
+
+**Removed:**
+
+```json
+{
+}
+```
+
+#### Arrival (train)
+
+_Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-reference)_
+· Returned by S2, M4
 
 | Field | Type | Nullable | Was | Notes |
 |-------|------|----------|-----|-------|
@@ -464,7 +489,7 @@ _Replaces `GET /api/routes/{routeId}/directions`_
 |--------|------------------------|--------|----------|-------|
 | stopId | path                   | String | Yes      |       |
 
-**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+**Response `200`:** `List<`[`Arrival`](#arrival-bus)`>`
 
 **Errors**
 
@@ -528,7 +553,7 @@ Get a single vehicle by its ID
 |-----------|------------------------|--------|----------|-------|
 | vehicleId | path                   | String | Yes      |       |
 
-**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+**Response `200`:** `List<`[`Arrival`](#arrival-bus)`>`
 
 **Errors**
 
@@ -635,7 +660,7 @@ _Replaces `GET /api/stations/{stationId}/arrivals`_
 |-----------|------------------------|--------|----------|-------|
 | stationId | path                   | String | Yes      |       |
 
-**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+**Response `200`:** `List<`[`Arrival`](#arrival-train)`>`
 
 **Errors**
 
@@ -647,7 +672,7 @@ _Replaces `GET /api/stations/{stationId}/arrivals`_
 **Breaking changes vs current**
 
 - Path: `/api/stations/{stationId}/arrivals` → `/v1/train/stations/{stationId}/arrivals`
-- Response type: `StationArrival` → [`Arrival`](#arrival)
+- Response type: `StationArrival` → [`Arrival`](#arrival-train)
 
 #### M2 : `GET /v1/train/stations/{stationId}/platforms`
 
@@ -695,7 +720,7 @@ _Replaces `GET /api/stations/{stationId}/arrivals`_
 |------------|------------------------|--------|----------|-------|
 | platformId | path                   | String | Yes      |       |
 
-**Response `200`:** `List<`[`Arrival`](#arrival)`>`
+**Response `200`:** `List<`[`Arrival`](#arrival-train)`>`
 
 **Errors**
 
@@ -768,6 +793,6 @@ _Replaces `GET /api/stations/{stationId}/arrivals`_
 
 ## Open questions
 
-- [ ] Do bus and train arrivals share one `Arrival` model, or split into `BusArrival` / `TrainArrival`?
+- [x] Do bus and train arrivals share one `Arrival` model? No: each has its own `Arrival`, in separate packages.
 - [ ] What does T1 (`/runs/{run}`) return now that arrivals and locations have their own endpoints?
 - [ ] Should R2 return a `Direction` model instead of `List<String>`?
