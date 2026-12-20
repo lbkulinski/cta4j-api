@@ -25,7 +25,7 @@ Where each current endpoint ends up. **Action:** keep / move / change / merge / 
 | R2 | `GET /api/routes/{routeId}/directions`                     | `List<String>`      | change | `GET /v1/bus/routes/{routeId}/directions` |                                                     |
 | R3 | `GET /api/routes/{routeId}/directions/{direction}/stops`   | `List<Stop>`        | remove |                                           | `/stops` will support routeId and direction filters |
 | R4 | `GET /api/routes/{routeId}/directions/{direction}/detours` | `List<Detour>`      | remove |                                           | `/detours` will be a top-level resource             |
-| R5 | `GET /api/routes/{routeId}/stops/{stopId}/arrivals`        | `List<StopArrival>` | remove |                                           | `/arrivals` will be under `/stops ` and `/vehicles` |
+| R5 | `GET /api/routes/{routeId}/stops/{stopId}/arrivals`        | `List<StopArrival>` | remove |                                           | `/arrivals` will be under `/stops` and `/vehicles`  |
 
 ### Trains
 
@@ -108,7 +108,7 @@ The full set of paths after the changes, from both sections above. Tag each with
 
 Decide these first; most per-endpoint error rows and model fields follow from them.
 
-- **Versioning** (`/api/v2/...`, header, or none):
+- **Versioning** (`/api/v2/...`, header, or none): `/v1` path prefix (`api.cta4j.com/v1`)
 - **Naming** (resource names, path and query parameters):
 - **Empty results** (e.g. a valid stop with no arrivals: `200 []` or `404`):
 - **Unknown IDs:**
@@ -190,7 +190,6 @@ _Replaces [`Stop`](#52-current-models-reference)_ · Returned by N3
 | `longitude`      | `BigDecimal`    | No       |        |       |
 | `detoursAdded`   | `List<Integer>` | Yes      |        |       |
 | `detoursRemoved` | `List<Integer>` | Yes      |        |       |
-| `gtfsSequence`   | `Integer`       | Yes      |        |       |
 | `adaAccessible`  | `Boolean`       | Yes      |        |       |
 
 **Removed:**
@@ -242,23 +241,61 @@ _Replaces [`Detour`, `DetourRouteDirection`](#52-current-models-reference)_ · R
 _Replaces [`StopArrival`, `UpcomingBusArrival`](#52-current-models-reference)_
 · Returned by N4, N6
 
-| Field            | Type          | Nullable | Was | Notes                         |
-|------------------|---------------|----------|-----|-------------------------------|
-| `type`           | `ArrivalType` | No       |     | This is for arrival/departure |
-| `stop`           | `Stop`        | No       |     |                               |
-| `vehicleId`      | `String`      | No       |     |                               |
-| `distanceToStop` | `BigInteger`  | No       |     |                               |
-| `route`          | `Route`       | No       |     |                               |
-| `destination`    | `String`      | No       |     |                               |
-| `arrivalTime`    | `Instant`     | No       |     |                               |
-| `delayed`        | `Boolean`     | Yes      |     |                               |
+| Field            | Type            | Nullable | Was                        | Notes                                       |
+|------------------|-----------------|----------|----------------------------|---------------------------------------------|
+| `stop`           | `Stop`          | No       | `stopId`, `stopName`       | Nested: `id`, `name`                        |
+| `vehicleId`      | `String`        | No       | `vehicleId`                |                                             |
+| `distanceToStop` | `BigInteger`    | No       | `distanceToStop`           |                                             |
+| `route`          | `Route`         | No       | `route`, `routeDesignator` | Nested: `id`, `designator`                  |
+| `direction`      | `String`        | No       | `routeDirection`           |                                             |
+| `destination`    | `String`        | No       | `destination`              |                                             |
+| `arrivalTime`    | `Instant`       | No       | `arrivalTime`              | Departure time when `departing` is `true`   |
+| `delayed`        | `boolean`       | No       | `delayed`                  | No longer `Boolean`                         |
+| `departing`      | `boolean`       | No       | `predictionType`           | `true` when `predictionType` is `DEPARTURE` |
+| `dynamicAction`  | `DynamicAction` | No       |                            |                                             |
 
-TODO: look into which metadata fields to add
+**Enums**
+
+- `DynamicAction`:
+  - `NONE`
+  - `CANCELLED`
+  - `REASSIGNED`
+  - `SHIFTED`
+  - `EXPRESSED`
+  - `STOPS_AFFECTED`
+  - `NEW_TRIP`
+  - `PARTIAL_TRIP`
+  - `PARTIAL_TRIP_NEW`
+  - `DELAYED_CANCEL`
+  - `ADDED_STOP`
+  - `UNKNOWN_DELAY`
+  - `UNKNOWN_DELAY_NEW`
+  - `INVALIDATED_TRIP`
+  - `INVALIDATED_TRIP_NEW`
+  - `CANCELLED_TRIP_NEW`
+  - `STOPS_AFFECTED_NEW`
 
 **Removed:**
+- `etaMinutes`, `etaLabel` → compute from `arrivalTime`
 
 ```json
 {
+  "stop": {
+    "id": "5561",
+    "name": "Milwaukee & Spaulding"
+  },
+  "vehicleId": "8236",
+  "distanceToStop": 12783,
+  "route": {
+    "id": "56",
+    "designator": "56"
+  },
+  "direction": "Northbound",
+  "destination": "Jefferson Park Blue Line",
+  "arrivalTime": "2026-12-20T18:33:00Z",
+  "delayed": false,
+  "departing": false,
+  "dynamicAction": "NONE"
 }
 ```
 
