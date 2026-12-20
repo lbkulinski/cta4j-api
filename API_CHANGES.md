@@ -304,9 +304,18 @@ _Replaces [`StopArrival`, `UpcomingBusArrival`](#52-current-models-reference)_
 _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-reference)_
 · Returned by S2, M4
 
-| Field | Type | Nullable | Was | Notes |
-|-------|------|----------|-----|-------|
-|       |      |          |     |       |
+| Field         | Type          | Nullable | Was | Notes                       |
+|---------------|---------------|----------|-----|-----------------------------|
+| `run`         | `String`      | No       |     |                             |
+| `station`     | `Station`     | No       |     | Nested: `id`, `name`        |
+| `platform`    | `Platform`    | No       |     | Nested: `id`, `description` |
+| `line`        | `TrainLine`   | Yes      |     |                             |
+| `destination` | `Destination` | No       |     | Nested: `stationId`, `name` |
+| `arrivalTime` | `Instant`     | No       |     |                             |
+| `approaching` | `boolean      | No       |     |                             |
+| `scheduled`   | `boolean`     | No       |     |                             |
+| `delayed`     | `boolean`     | No       |     |                             |
+| `faulted`     | `boolean`     | No       |     |                             |
 
 **Removed:**
 
