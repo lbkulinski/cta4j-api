@@ -304,20 +304,37 @@ _Replaces [`StopArrival`, `UpcomingBusArrival`](#52-current-models-reference)_
 _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-reference)_
 · Returned by S2, M4
 
-| Field         | Type          | Nullable | Was | Notes                       |
-|---------------|---------------|----------|-----|-----------------------------|
-| `run`         | `String`      | No       |     |                             |
-| `station`     | `Station`     | No       |     | Nested: `id`, `name`        |
-| `platform`    | `Platform`    | No       |     | Nested: `id`, `description` |
-| `line`        | `TrainLine`   | Yes      |     |                             |
-| `destination` | `Destination` | No       |     | Nested: `stationId`, `name` |
-| `arrivalTime` | `Instant`     | No       |     |                             |
-| `approaching` | `boolean      | No       |     |                             |
-| `scheduled`   | `boolean`     | No       |     |                             |
-| `delayed`     | `boolean`     | No       |     |                             |
-| `faulted`     | `boolean`     | No       |     |                             |
+| Field         | Type          | Nullable | Was                                    | Notes                                                                 |
+|---------------|---------------|----------|----------------------------------------|-----------------------------------------------------------------------|
+| `run`         | `String`      | No       | `run`                                  |                                                                       |
+| `station`     | `Station`     | No       | `stationId`, `stationName`             | Nested: `id`, `name`                                                  |
+| `platform`    | `Platform`    | No       | `stopId`, `stopDescription`            | Nested: `id`, `description`                                           |
+| `line`        | `TrainLine`   | Yes      | `route`                                | Was `TrainRoute`; `N_A` is now `null`                                 |
+| `destination` | `Destination` | No       | `destinationStopId`, `destinationName` | Nested: `stationId`, `name`; SDK docs describe the ID as a station ID |
+| `arrivalTime` | `Instant`     | No       | `arrivalTime`                          |                                                                       |
+| `approaching` | `boolean`     | No       | `approaching`                          | No longer `Boolean`                                                   |
+| `scheduled`   | `boolean`     | No       | `scheduled`                            | No longer `Boolean`                                                   |
+| `delayed`     | `boolean`     | No       | `delayed`                              | No longer `Boolean`                                                   |
+| `faulted`     | `boolean`     | No       | `faulted`                              | No longer `Boolean`                                                   |
+
+**Enums**
+
+- `TrainLine`:
+  - `RED`
+  - `BLUE`
+  - `BROWN`
+  - `GREEN`
+  - `ORANGE`
+  - `PURPLE`
+  - `PINK`
+  - `YELLOW`
 
 **Removed:**
+- `direction` → no replacement
+- `predictionTime` → no replacement
+- `flags` → no replacement
+- `latitude`, `longitude`, `heading` → use T1 or M5
+- `etaMinutes`, `etaLabel` → compute from `arrivalTime`
 
 ```json
 {
