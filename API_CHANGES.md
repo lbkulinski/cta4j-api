@@ -360,13 +360,14 @@ _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-referenc
 }
 ```
 
-#### Train _(name TBD)_
+#### Run
 
 _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Returned by T1
 
-| Field | Type | Nullable | Was | Notes |
-|-------|------|----------|-----|-------|
-|       |      |          |     |       |
+| Field         | Type            | Nullable | Was           | Notes |
+|---------------|-----------------|----------|---------------|-------|
+| `arrivals`    | `List<Arrival>` | No       | `arrivals`    |       |
+| `coordinates` | `Coordinates`   | Yes      | `coordinates` |       |
 
 **Removed:**
 
@@ -676,7 +677,7 @@ _Replaces `GET /api/trains/{run}`_
 |------|------------------------|--------|----------|-------|
 | run  | path                   | String | Yes      |       |
 
-**Response `200`:** TBD (currently `Train`; see [Train](#train-name-tbd))
+**Response `200`:** `Run` (currently `Train`; see [Run](#run))
 
 **Errors**
 
