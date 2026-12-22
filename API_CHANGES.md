@@ -408,14 +408,29 @@ _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Return
 
 _Replaces [`Station`](#52-current-models-reference)_ · Returned by S1, M1
 
-| Field | Type | Nullable | Was | Notes |
-|-------|------|----------|-----|-------|
-|       |      |          |     |       |
+| Field             | Type             | Nullable | Was    | Notes |
+|-------------------|------------------|----------|--------|-------|
+| `id`              | `String`         | No       | `id`   |       |
+| `name`            | `String`         | No       | `name` |       |
+| `descriptiveName` | `String`         | No       |        |       |
+| `latitude`        | `BigDecimal`     | No       |        |       |
+| `longitude`       | `BigDecimal`     | No       |        |       |
+| `adaAccessible`   | `boolean`        | No       |        |       |
+| `lines`           | `Set<TrainLine>` | No       |        |       |
 
 **Removed:**
 
 ```json
 {
+  "id": "41090",
+  "name": "Monroe",
+  "descriptiveName": "Monroe (Red Line)",
+  "latitude": 41.880745,
+  "longitude": -87.627696,
+  "adaAccessible": false,
+  "lines": [
+    "RED"
+  ]
 }
 ```
 
