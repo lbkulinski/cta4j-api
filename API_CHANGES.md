@@ -408,15 +408,15 @@ _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Return
 
 _Replaces [`Station`](#52-current-models-reference)_ · Returned by S1, M1
 
-| Field             | Type             | Nullable | Was    | Notes |
-|-------------------|------------------|----------|--------|-------|
-| `id`              | `String`         | No       | `id`   |       |
-| `name`            | `String`         | No       | `name` |       |
-| `descriptiveName` | `String`         | No       |        |       |
-| `latitude`        | `BigDecimal`     | No       |        |       |
-| `longitude`       | `BigDecimal`     | No       |        |       |
-| `adaAccessible`   | `boolean`        | No       |        |       |
-| `lines`           | `Set<TrainLine>` | No       |        |       |
+| Field             | Type             | Nullable | Was    | Notes                                      |
+|-------------------|------------------|----------|--------|--------------------------------------------|
+| `id`              | `String`         | No       | `id`   |                                            |
+| `name`            | `String`         | No       | `name` |                                            |
+| `descriptiveName` | `String`         | No       |        |                                            |
+| `latitude`        | `BigDecimal`     | No       |        |                                            |
+| `longitude`       | `BigDecimal`     | No       |        |                                            |
+| `adaAccessible`   | `boolean`        | No       |        |                                            |
+| `lines`           | `Set<TrainLine>` | No       |        | Union of the lines served by its platforms |
 
 **Removed:**
 
@@ -438,12 +438,31 @@ _Replaces [`Station`](#52-current-models-reference)_ · Returned by S1, M1
 
 Returned by M2, M3
 
-| Field | Type | Nullable | Notes |
-|-------|------|----------|-------|
-|       |      |          |       |
+| Field       | Type             | Nullable | Notes                                                                                                              |
+|-------------|------------------|----------|--------------------------------------------------------------------------------------------------------------------|
+| `id`        | `String`         | No       |                                                                                                                    |
+| `stationId` | `String`         | No       |                                                                                                                    |
+| `name`      | `String`         | No       |                                                                                                                    |
+| `direction` | `Direction`      | No       | Direction of travel for this platform                                                                              |
+| `lines`     | `Set<TrainLine>` | No       | Lines this platform serves; can be a subset of its station's lines, and empty if the data has none (e.g. Sheridan) |
+
+**Enums**
+
+- `Direction`:
+  - `NORTH`
+  - `SOUTH`
+  - `EAST`
+  - `WEST`
 
 ```json
 {
+  "id": "30211",
+  "stationId": "41090",
+  "name": "Monroe (Howard-bound)",
+  "direction": "NORTH",
+  "lines": [
+    "RED"
+  ]
 }
 ```
 
