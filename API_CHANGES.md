@@ -338,6 +338,25 @@ _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-referenc
 
 ```json
 {
+  "run": "429",
+  "station": {
+    "id": "40360",
+    "name": "Southport"
+  },
+  "platform": {
+    "id": "30071",
+    "description": "Service toward Loop"
+  },
+  "line": "BROWN",
+  "destination": {
+    "stationId": "30249",
+    "name": "Loop"
+  },
+  "arrivalTime": "2026-12-21T23:56:12Z",
+  "approaching": true,
+  "scheduled": false,
+  "delayed": false,
+  "faulted": false
 }
 ```
 
