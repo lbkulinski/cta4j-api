@@ -366,13 +366,41 @@ _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Return
 
 | Field         | Type            | Nullable | Was           | Notes |
 |---------------|-----------------|----------|---------------|-------|
-| `arrivals`    | `List<Arrival>` | No       | `arrivals`    |       |
 | `coordinates` | `Coordinates`   | Yes      | `coordinates` |       |
+| `arrivals`    | `List<Arrival>` | No       | `arrivals`    |       |
 
 **Removed:**
 
 ```json
 {
+  "coordinates": {
+    "latitude": 41.92973,
+    "longitude": -87.70854,
+    "heading": 301
+  },
+  "arrivals": [
+    {
+      "run": "103",
+      "station": {
+        "id": "40060",
+        "name": "Belmont"
+      },
+      "platform": {
+        "id": "30012",
+        "description": "Service toward O'Hare"
+      },
+      "line": "BLUE",
+      "destination": {
+        "stationId": "30171",
+        "name": "O'Hare"
+      },
+      "arrivalTime": "2026-12-22T17:58:26Z",
+      "approaching": true,
+      "scheduled": false,
+      "delayed": false,
+      "faulted": false
+    }
+  ]
 }
 ```
 
@@ -677,7 +705,7 @@ _Replaces `GET /api/trains/{run}`_
 |------|------------------------|--------|----------|-------|
 | run  | path                   | String | Yes      |       |
 
-**Response `200`:** `Run` (currently `Train`; see [Run](#run))
+**Response `200`:** [`Run`](#run)
 
 **Errors**
 
@@ -688,6 +716,7 @@ _Replaces `GET /api/trains/{run}`_
 **Breaking changes vs current**
 
 - Path: `/api/trains/{run}` → `/v1/train/runs/{run}`
+- Response type: `Train` → [`Run`](#run)
 
 #### S1 : `GET /v1/train/stations`
 
@@ -877,5 +906,5 @@ _Replaces `GET /api/stations/{stationId}/arrivals`_
 ## Open questions
 
 - [x] Do bus and train arrivals share one `Arrival` model? No: each has its own `Arrival`, in separate packages.
-- [ ] What does T1 (`/runs/{run}`) return now that arrivals and locations have their own endpoints?
+- [x] What does T1 (`/runs/{run}`) return now that arrivals and locations have their own endpoints? A `Run`: its coordinates plus its arrivals.
 - [ ] Should R2 return a `Direction` model instead of `List<String>`?
