@@ -57,13 +57,13 @@ Only endpoints with no current equivalent. Moved or renamed ones stay in section
 
 ### New train endpoints
 
-| ID | New path                                        | Returns          | Purpose                                                                                                     |
-|----|-------------------------------------------------|------------------|-------------------------------------------------------------------------------------------------------------|
-| M1 | `GET /v1/train/stations/{stationId}`            | `Station`        | An endpoint for retrieving a station by its ID                                                              |
-| M2 | `GET /v1/train/stations/{stationId}/platforms`  | `List<Platform>` | An endpoint for retrieving a station's sides/platforms (technically stop ID in the CTA API)                 |
-| M3 | `GET /v1/train/platforms/{platformId}`          | `Platform`       | An endpoint for retrieving a platform by its ID                                                             |
-| M4 | `GET /v1/train/platforms/{platformId}/arrivals` | `List<Arrival>`  | An endpoint for retrieving arrivals on a specific platform (stop ID in the CTA API)                         |
-| M5 | `GET /v1/train/locations`                       | `List<Location>` | An endpoint for retrieving train locations, filterable by line. Not sure if there is a better name for this |
+| ID | New path                                        | Returns               | Purpose                                                                                     |
+|----|-------------------------------------------------|-----------------------|---------------------------------------------------------------------------------------------|
+| M1 | `GET /v1/train/stations/{stationId}`            | `Station`             | An endpoint for retrieving a station by its ID                                              |
+| M2 | `GET /v1/train/stations/{stationId}/platforms`  | `List<Platform>`      | An endpoint for retrieving a station's sides/platforms (technically stop ID in the CTA API) |
+| M3 | `GET /v1/train/platforms/{platformId}`          | `Platform`            | An endpoint for retrieving a platform by its ID                                             |
+| M4 | `GET /v1/train/platforms/{platformId}/arrivals` | `List<Arrival>`       | An endpoint for retrieving arrivals on a specific platform (stop ID in the CTA API)         |
+| M5 | `GET /v1/train/locations`                       | `List<TrainLocation>` | An endpoint for retrieving train locations, filterable by line                              |
 
 ### New alert endpoints
 
@@ -131,13 +131,13 @@ nullability in **Notes**, since a matching **Was** won't show it.
 
 _Replaces [`Bus`](#52-current-models-reference)_ · Returned by B1, N5
 
-| Field         | Type          | Nullable | Was           | Notes               |
-|---------------|---------------|----------|---------------|---------------------|
-| `id`          | `String`      | No       | `id`          |                     |
-| `routeId`     | `String`      | No       | `route`       |                     |
-| `destination` | `String`      | No       | `destination` |                     |
-| `coordinates` | `Coordinates` | No       | `coordinates` |                     |
-| `delayed`     | `boolean`     | No       | `delayed`     | No longer `Boolean` |
+| Field         | Type          | Nullable | Was           | Notes                                      |
+|---------------|---------------|----------|---------------|--------------------------------------------|
+| `id`          | `String`      | No       | `id`          |                                            |
+| `routeId`     | `String`      | No       | `route`       |                                            |
+| `destination` | `String`      | No       | `destination` |                                            |
+| `coordinates` | `Coordinates` | No       | `coordinates` | Nested: `latitude`, `longitude`, `heading` |
+| `delayed`     | `boolean`     | No       | `delayed`     | No longer `Boolean`                        |
 
 **Removed:**
 - `arrivals` → use N6
@@ -364,10 +364,10 @@ _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-referenc
 
 _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Returned by T1
 
-| Field         | Type            | Nullable | Was           | Notes |
-|---------------|-----------------|----------|---------------|-------|
-| `coordinates` | `Coordinates`   | Yes      | `coordinates` |       |
-| `arrivals`    | `List<Arrival>` | No       | `arrivals`    |       |
+| Field         | Type            | Nullable | Was           | Notes                                      |
+|---------------|-----------------|----------|---------------|--------------------------------------------|
+| `coordinates` | `Coordinates`   | Yes      | `coordinates` | Nested: `latitude`, `longitude`, `heading` |
+| `arrivals`    | `List<Arrival>` | No       | `arrivals`    |                                            |
 
 **Removed:**
 
@@ -381,6 +381,7 @@ _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Return
   "arrivals": [
     {
       "run": "103",
+      "line": "BLUE",
       "station": {
         "id": "40060",
         "name": "Belmont"
@@ -389,7 +390,6 @@ _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Return
         "id": "30012",
         "description": "Service toward O'Hare"
       },
-      "line": "BLUE",
       "destination": {
         "stationId": "30171",
         "name": "O'Hare"
@@ -466,16 +466,42 @@ Returned by M2, M3
 }
 ```
 
-#### Location
+#### TrainLocation
 
 Returned by M5
 
-| Field | Type | Nullable | Notes |
-|-------|------|----------|-------|
-|       |      |          |       |
+| Field         | Type          | Nullable | Notes                                        |
+|---------------|---------------|----------|----------------------------------------------|
+| `run`         | `String`      | No       |                                              |
+| `line`        | `TrainLine`   | Yes      |                                              |
+| `nextStation` | `Station`     | No       | Nested: `stationId`, `stopId`, `stationName` |
+| `destination` | `Destination` | No       | Nested: `stationId`, `name`                  |
+| `arrivalTime` | `Instant`     | No       |                                              |
+| `approaching` | `boolean`     | No       |                                              |
+| `delayed`     | `boolean`     | No       |                                              |
+| `coordinates` | `Coordinates` | No       | Nested: `latitude`, `longitude`, `heading`   |
 
 ```json
 {
+  "run": "105",
+  "line": "BLUE",
+  "nextStation": {
+    "stationId": "40320",
+    "stopId": "30062",
+    "stationName": "Division"
+  },
+  "destination": {
+    "stationId": "30171",
+    "name": "O'Hare"
+  },
+  "arrivalTime": "2026-12-23T19:07:57Z",
+  "approaching": true,
+  "delayed": false,
+  "coordinates": {
+    "latitude": "41.90173",
+    "longitude": "-87.66399",
+    "heading": "302"
+  },
 }
 ```
 
@@ -885,7 +911,7 @@ _Replaces `GET /api/stations/{stationId}/arrivals`_
 |------|------------------------|------|----------|-------|
 |      |                        |      |          |       |
 
-**Response `200`:** `List<`[`Location`](#location)`>`
+**Response `200`:** `List<`[`TrainLocation`](#trainlocation)`>`
 
 **Errors**
 
