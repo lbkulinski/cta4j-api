@@ -131,13 +131,13 @@ nullability in **Notes**, since a matching **Was** won't show it.
 
 _Replaces [`Bus`](#52-current-models-reference)_ · Returned by B1, N5
 
-| Field         | Type          | Nullable | Was           | Notes                                      |
-|---------------|---------------|----------|---------------|--------------------------------------------|
-| `id`          | `String`      | No       | `id`          |                                            |
-| `routeId`     | `String`      | No       | `route`       |                                            |
-| `destination` | `String`      | No       | `destination` |                                            |
-| `coordinates` | `Coordinates` | No       | `coordinates` | Nested: `latitude`, `longitude`, `heading` |
-| `delayed`     | `boolean`     | No       | `delayed`     | No longer `Boolean`                        |
+| Field         | Type          | Nullable | Was           | Notes               |
+|---------------|---------------|----------|---------------|---------------------|
+| `id`          | `String`      | No       | `id`          |                     |
+| `routeId`     | `String`      | No       | `route`       |                     |
+| `destination` | `String`      | No       | `destination` |                     |
+| `coordinates` | `Coordinates` | No       | `coordinates` |                     |
+| `delayed`     | `boolean`     | No       | `delayed`     | No longer `Boolean` |
 
 **Removed:**
 - `arrivals` → use N6
@@ -304,18 +304,18 @@ _Replaces [`StopArrival`, `UpcomingBusArrival`](#52-current-models-reference)_
 _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-reference)_
 · Returned by S2, M4
 
-| Field         | Type          | Nullable | Was                                    | Notes                                                                 |
-|---------------|---------------|----------|----------------------------------------|-----------------------------------------------------------------------|
-| `run`         | `String`      | No       | `run`                                  |                                                                       |
-| `station`     | `Station`     | No       | `stationId`, `stationName`             | Nested: `id`, `name`                                                  |
-| `platform`    | `Platform`    | No       | `stopId`, `stopDescription`            | Nested: `id`, `description`                                           |
-| `line`        | `TrainLine`   | Yes      | `route`                                | Was `TrainRoute`; `N_A` is now `null`                                 |
-| `destination` | `Destination` | No       | `destinationStopId`, `destinationName` | Nested: `stationId`, `name`; SDK docs describe the ID as a station ID |
-| `arrivalTime` | `Instant`     | No       | `arrivalTime`                          |                                                                       |
-| `approaching` | `boolean`     | No       | `approaching`                          | No longer `Boolean`                                                   |
-| `scheduled`   | `boolean`     | No       | `scheduled`                            | No longer `Boolean`                                                   |
-| `delayed`     | `boolean`     | No       | `delayed`                              | No longer `Boolean`                                                   |
-| `faulted`     | `boolean`     | No       | `faulted`                              | No longer `Boolean`                                                   |
+| Field         | Type          | Nullable | Was                                    | Notes                                 |
+|---------------|---------------|----------|----------------------------------------|---------------------------------------|
+| `run`         | `String`      | No       | `run`                                  |                                       |
+| `station`     | `Station`     | No       | `stationId`, `stationName`             | Nested: `id`, `name`                  |
+| `platform`    | `Platform`    | No       | `stopId`, `stopDescription`            | Nested: `id`, `description`           |
+| `line`        | `TrainLine`   | Yes      | `route`                                | Was `TrainRoute`; `N_A` is now `null` |
+| `destination` | `Destination` | No       | `destinationStopId`, `destinationName` | Nested: `platformId`, `name`          |
+| `arrivalTime` | `Instant`     | No       | `arrivalTime`                          |                                       |
+| `approaching` | `boolean`     | No       | `approaching`                          | No longer `Boolean`                   |
+| `scheduled`   | `boolean`     | No       | `scheduled`                            | No longer `Boolean`                   |
+| `delayed`     | `boolean`     | No       | `delayed`                              | No longer `Boolean`                   |
+| `faulted`     | `boolean`     | No       | `faulted`                              | No longer `Boolean`                   |
 
 **Enums**
 
@@ -349,7 +349,7 @@ _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-referenc
   },
   "line": "BROWN",
   "destination": {
-    "stationId": "30249",
+    "platformId": "30249",
     "name": "Loop"
   },
   "arrivalTime": "2026-12-21T23:56:12Z",
@@ -364,10 +364,10 @@ _Replaces [`StationArrival`, `UpcomingTrainArrival`](#52-current-models-referenc
 
 _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Returned by T1
 
-| Field         | Type            | Nullable | Was           | Notes                                      |
-|---------------|-----------------|----------|---------------|--------------------------------------------|
-| `coordinates` | `Coordinates`   | Yes      | `coordinates` | Nested: `latitude`, `longitude`, `heading` |
-| `arrivals`    | `List<Arrival>` | No       | `arrivals`    |                                            |
+| Field         | Type            | Nullable | Was           | Notes |
+|---------------|-----------------|----------|---------------|-------|
+| `coordinates` | `Coordinates`   | Yes      | `coordinates` |       |
+| `arrivals`    | `List<Arrival>` | No       | `arrivals`    |       |
 
 **Removed:**
 
@@ -391,7 +391,7 @@ _Replaces [`Train`, `TrainCoordinates`](#52-current-models-reference)_ · Return
         "description": "Service toward O'Hare"
       },
       "destination": {
-        "stationId": "30171",
+        "platformId": "30171",
         "name": "O'Hare"
       },
       "arrivalTime": "2026-12-22T17:58:26Z",
@@ -470,38 +470,41 @@ Returned by M2, M3
 
 Returned by M5
 
-| Field         | Type          | Nullable | Notes                                        |
-|---------------|---------------|----------|----------------------------------------------|
-| `run`         | `String`      | No       |                                              |
-| `line`        | `TrainLine`   | Yes      |                                              |
-| `nextStation` | `Station`     | No       | Nested: `stationId`, `stopId`, `stationName` |
-| `destination` | `Destination` | No       | Nested: `stationId`, `name`                  |
-| `arrivalTime` | `Instant`     | No       |                                              |
-| `approaching` | `boolean`     | No       |                                              |
-| `delayed`     | `boolean`     | No       |                                              |
-| `coordinates` | `Coordinates` | No       | Nested: `latitude`, `longitude`, `heading`   |
+| Field          | Type          | Nullable | Notes                        |
+|----------------|---------------|----------|------------------------------|
+| `run`          | `String`      | No       |                              |
+| `line`         | `TrainLine`   | Yes      |                              |
+| `nextStation`  | `Station`     | No       | Nested: `id`, `name`         |
+| `nextPlatform` | `Platform`    | No       | Nested: `id`                 |
+| `destination`  | `Destination` | No       | Nested: `platformId`, `name` |
+| `arrivalTime`  | `Instant`     | No       |                              |
+| `approaching`  | `boolean`     | No       |                              |
+| `delayed`      | `boolean`     | No       |                              |
+| `coordinates`  | `Coordinates` | No       |                              |
 
 ```json
 {
   "run": "105",
   "line": "BLUE",
   "nextStation": {
-    "stationId": "40320",
-    "stopId": "30062",
-    "stationName": "Division"
+    "id": "40320",
+    "name": "Division"
+  },
+  "nextPlatform": {
+    "id": "30062"
   },
   "destination": {
-    "stationId": "30171",
+    "platformId": "30171",
     "name": "O'Hare"
   },
   "arrivalTime": "2026-12-23T19:07:57Z",
   "approaching": true,
   "delayed": false,
   "coordinates": {
-    "latitude": "41.90173",
-    "longitude": "-87.66399",
-    "heading": "302"
-  },
+    "latitude": 41.90173,
+    "longitude": -87.66399,
+    "heading": 302
+  }
 }
 ```
 
